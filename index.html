@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Detalhes Completos do Seu Acesso</title>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔎 Informações Detalhadas do Acesso</h1>
+    <div id="status" class="loading">Buscando informações...</div>
+
+    <h2>🌐 Geolocalização e IP</h2>
+    <div class="info-item"><strong>Endereço IP:</strong> <span id="ip-address">...</span></div>
+    <div class="info-item"><strong>Localização (Cidade, País):</strong> <span id="location">...</span></div>
+    <div class="info-item"><strong>Provedor (ISP):</strong> <span id="isp">...</span></div>
+    <div class="info-item"><strong>Fuso Horário (API):</strong> <span id="timezone">...</span></div>
+
+    <h2>🕰️ Horários</h2>
+    <div class="info-item"><strong>Horário do Servidor (UTC):</strong> <span id="current-utc-time">...</span></div>
+    <div class="info-item"><strong>Horário Atual (Local do IP):</strong> <span id="current-local-time">...</span></div>
+    
+    <h2>💻 Cliente (Navegador/Dispositivo)</h2>
+    <div class="info-item"><strong>Sistema Operacional:</strong> <span id="os-name">...</span></div>
+    <div class="info-item"><strong>Navegador:</strong> <span id="browser-name">...</span></div>
+    <div class="info-item"><strong>Tipo de Dispositivo:</strong> <span id="device-type">...</span></div>
+    <div class="info-item"><strong>Resolução da Tela:</strong> <span id="screen-resolution">...</span></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
