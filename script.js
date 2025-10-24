@@ -1,144 +1,150 @@
-// URL da API de geolocalização por IP (ip-api.com)
-    const API_URL = 'http://ip-api.com/json?fields=query,city,regionName,country,isp,timezone,status,message';
+
+// NOVO URL da API de geolocalização (ipinfo.io) - Suporta HTTPS gratuito.
+const API_URL = 'https://ipinfo.io/json'; 
     
-    // Referências dos Elementos
-    const statusElement = document.getElementById('status');
-    const ipElement = document.getElementById('ip-address');
-    const locationElement = document.getElementById('location');
-    const ispElement = document.getElementById('isp');
-    const timezoneElement = document.getElementById('timezone');
-    const localTimeElement = document.getElementById('current-local-time');
-    const utcTimeElement = document.getElementById('current-utc-time');
-    const osElement = document.getElementById('os-name');
-    const browserElement = document.getElementById('browser-name');
-    const deviceTypeElement = document.getElementById('device-type');
-    const resolutionElement = document.getElementById('screen-resolution');
+// Referências dos Elementos
+const statusElement = document.getElementById('status');
+const ipElement = document.getElementById('ip-address');
+const locationElement = document.getElementById('location');
+const ispElement = document.getElementById('isp');
+const timezoneElement = document.getElementById('timezone');
+const localTimeElement = document.getElementById('current-local-time');
+const utcTimeElement = document.getElementById('current-utc-time');
+const osElement = document.getElementById('os-name');
+const browserElement = document.getElementById('browser-name');
+const deviceTypeElement = document.getElementById('device-type');
+const resolutionElement = document.getElementById('screen-resolution');
 
 
-    // --- Funções de Detecção do Cliente (SO, Navegador, Dispositivo) ---
+// --- Funções de Detecção do Cliente (permanecem as mesmas) ---
 
-    function getBrowserAndOS() {
-        const userAgent = navigator.userAgent;
-        let os = 'Desconhecido';
-        let browser = 'Desconhecido';
+function getBrowserAndOS() {
+    const userAgent = navigator.userAgent;
+    let os = 'Desconhecido';
+    let browser = 'Desconhecido';
 
-        // 1. Detectar SO
-        if (/Win/.test(userAgent)) os = 'Windows';
-        else if (/Mac/.test(userAgent)) os = 'macOS';
-        else if (/Linux/.test(userAgent)) os = 'Linux';
-        else if (/Android/.test(userAgent)) os = 'Android';
-        else if (/iPhone|iPad|iPod/.test(userAgent)) os = 'iOS';
-        
-        // 2. Detectar Navegador
-        if (userAgent.indexOf("Chrome") !== -1 && userAgent.indexOf("Edg") === -1) browser = 'Chrome';
-        else if (userAgent.indexOf("Firefox") !== -1) browser = 'Firefox';
-        else if (userAgent.indexOf("Edg") !== -1) browser = 'Edge';
-        else if (userAgent.indexOf("Safari") !== -1 && userAgent.indexOf("Chrome") === -1) browser = 'Safari';
-        else if (userAgent.indexOf("MSIE") !== -1 || userAgent.indexOf("Trident") !== -1) browser = 'IE';
-        
-        return { os, browser };
-    }
-
-    function getDeviceType() {
-        const userAgent = navigator.userAgent.toLowerCase();
-        
-        if (/(tablet|ipad|playbook|silk)|(android(?!.*mobile))/i.test(userAgent)) {
-            return "Tablet";
-        }
-        if (/mobile|iphone|ipod|blackberry|opera mini|windows phone|iemobile|android/i.test(userAgent)) {
-            return "Celular";
-        }
-        return "Desktop/Laptop";
-    }
-
-    function getScreenResolution() {
-        return `${window.screen.width}x${window.screen.height}`;
-    }
-
-
-    // --- Funções de Horário ---
-
-    function updateLocalTime(timezone) {
-        try {
-            const now = new Date();
-            // Formata a hora para o fuso horário retornado pela API
-            const formattedTime = now.toLocaleTimeString('pt-BR', {
-                timeZone: timezone,
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            });
-            localTimeElement.textContent = formattedTime;
-        } catch (e) {
-            localTimeElement.textContent = 'Não disponível (fuso inválido)';
-        }
-    }
+    // 1. Detectar SO
+    if (/Win/.test(userAgent)) os = 'Windows';
+    else if (/Mac/.test(userAgent)) os = 'macOS';
+    else if (/Linux/.test(userAgent)) os = 'Linux';
+    else if (/Android/.test(userAgent)) os = 'Android';
+    else if (/iPhone|iPad|iPod/.test(userAgent)) os = 'iOS';
     
-    function updateUTCTime() {
+    // 2. Detectar Navegador
+    if (userAgent.indexOf("Chrome") !== -1 && userAgent.indexOf("Edg") === -1) browser = 'Chrome';
+    else if (userAgent.indexOf("Firefox") !== -1) browser = 'Firefox';
+    else if (userAgent.indexOf("Edg") !== -1) browser = 'Edge';
+    else if (userAgent.indexOf("Safari") !== -1 && userAgent.indexOf("Chrome") === -1) browser = 'Safari';
+    else if (userAgent.indexOf("MSIE") !== -1 || userAgent.indexOf("Trident") !== -1) browser = 'IE';
+    
+    return { os, browser };
+}
+
+function getDeviceType() {
+    const userAgent = navigator.userAgent.toLowerCase();
+    
+    if (/(tablet|ipad|playbook|silk)|(android(?!.*mobile))/i.test(userAgent)) {
+        return "Tablet";
+    }
+    if (/mobile|iphone|ipod|blackberry|opera mini|windows phone|iemobile|android/i.test(userAgent)) {
+        return "Celular";
+    }
+    return "Desktop/Laptop";
+}
+
+function getScreenResolution() {
+    return `${window.screen.width}x${window.screen.height}`;
+}
+
+
+// --- Funções de Horário (permanecem as mesmas) ---
+
+function updateLocalTime(timezone) {
+    try {
         const now = new Date();
-        const formattedTimeUTC = now.toLocaleTimeString('pt-BR', {
-            timeZone: 'UTC',
+        const formattedTime = now.toLocaleTimeString('pt-BR', {
+            timeZone: timezone,
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit'
-        }) + ' UTC';
-        utcTimeElement.textContent = formattedTimeUTC;
+        });
+        localTimeElement.textContent = formattedTime;
+    } catch (e) {
+        localTimeElement.textContent = 'Não disponível (fuso inválido)';
     }
+}
+
+function updateUTCTime() {
+    const now = new Date();
+    const formattedTimeUTC = now.toLocaleTimeString('pt-BR', {
+        timeZone: 'UTC',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    }) + ' UTC';
+    utcTimeElement.textContent = formattedTimeUTC;
+}
 
 
-    // --- Função Principal de Carregamento ---
+// --- Função Principal de Carregamento (Adaptada para ipinfo.io) ---
 
-    function loadClientDetails() {
-        const { os, browser } = getBrowserAndOS();
-        osElement.textContent = os;
-        browserElement.textContent = browser;
-        deviceTypeElement.textContent = getDeviceType();
-        resolutionElement.textContent = getScreenResolution();
-        
-        // Inicializa o relógio UTC e o mantém atualizado
-        updateUTCTime();
-        setInterval(updateUTCTime, 1000);
-    }
+function loadClientDetails() {
+    const { os, browser } = getBrowserAndOS();
+    osElement.textContent = os;
+    browserElement.textContent = browser;
+    deviceTypeElement.textContent = getDeviceType();
+    resolutionElement.textContent = getScreenResolution();
     
-    async function getGeolocationDetails() {
-        try {
-            const response = await fetch(API_URL);
-            const data = await response.json();
+    // Inicializa o relógio UTC e o mantém atualizado
+    updateUTCTime();
+    setInterval(updateUTCTime, 1000);
+}
 
-            if (data.status === 'success') {
-                statusElement.textContent = 'Informações obtidas com sucesso!';
-                statusElement.classList.remove('loading');
-                statusElement.classList.add('success');
+async function getGeolocationDetails() {
+    try {
+        // Usa a nova API: ipinfo.io
+        const response = await fetch(API_URL); 
+        const data = await response.json();
 
-                // Exibe Geolocalização
-                ipElement.textContent = data.query;
-                locationElement.textContent = `${data.city}, ${data.regionName}, ${data.country}`;
-                ispElement.textContent = data.isp || 'N/A';
-                
-                // Exibe e Atualiza o Horário Local
-                const timezone = data.timezone;
-                timezoneElement.textContent = timezone;
-                updateLocalTime(timezone);
-                setInterval(() => updateLocalTime(timezone), 1000);
+        // ipinfo.io retorna 'bogon' ou 'error' se houver falha na busca, 
+        // ou se o limite de requisições gratuitas for excedido.
+        if (data.ip && data.ip !== 'bogon') { 
+            statusElement.textContent = 'Informações obtidas com sucesso!';
+            statusElement.classList.remove('loading');
+            statusElement.classList.add('success');
 
-            } else {
-                // Erro na API
-                statusElement.textContent = 'Erro na API de Geolocalização: ' + (data.message || 'Status de falha.');
-                statusElement.classList.remove('loading');
-                statusElement.classList.add('error');
-            }
+            // Exibe Geolocalização (mapeando campos de ipinfo.io)
+            ipElement.textContent = data.ip;
+            // Combina cidade, região e país
+            locationElement.textContent = `${data.city}, ${data.region}, ${data.country}`;
+            ispElement.textContent = data.org || 'N/A';
+            
+            // Exibe e Atualiza o Horário Local
+            const timezone = data.timezone;
+            timezoneElement.textContent = timezone;
+            updateLocalTime(timezone);
+            setInterval(() => updateLocalTime(timezone), 1000);
 
-        } catch (error) {
-            // Erro de Rede/Requisição
-            console.error('Erro na requisição da API:', error);
-            statusElement.textContent = 'Erro de rede ou na requisição da API.';
+        } else {
+            // Erro na API ou limite atingido
+            statusElement.textContent = 'Erro ao obter dados: Limite da API atingido ou IP inválido.';
             statusElement.classList.remove('loading');
             statusElement.classList.add('error');
+            // Loga a mensagem de erro detalhada, se existir
+            console.error('Dados da API:', data);
         }
-    }
 
-    // Chama as funções ao carregar a página
-    window.onload = () => {
-        loadClientDetails();
-        getGeolocationDetails();
-    };
+    } catch (error) {
+        // Erro de Rede/Requisição
+        console.error('Erro na requisição da API:', error);
+        statusElement.textContent = 'Erro de rede ou falha na requisição da API.';
+        statusElement.classList.remove('loading');
+        statusElement.classList.add('error');
+    }
+}
+
+// Chama as funções ao carregar a página
+window.onload = () => {
+    loadClientDetails();
+    getGeolocationDetails();
+};
